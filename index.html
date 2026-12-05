@@ -345,10 +345,7 @@ window.SAT_PROGRESS_CONFIG = {
   function highlight(example,word){
     const safe=esc(example||'原资料未提供例句');
     if(!word)return safe;
-    try{return safe.replace(new RegExp(`(${word.replace(/[.*+?^${}()|[\]\\]/g,'\\  <script src="vocab_data.js"></script>
-  <script src="progress-config.js"></script>
-  <script src="progress_sync.js"></script>
-  <script src="app.js"></script>')}[a-z]*)`,'ig'),'<em>$1</em>');}catch{return safe;}
+    try{return safe.replace(new RegExp(`(${word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}[a-z]*)`,'ig'),'<em>$1</em>');}catch{return safe;}
   }
   function updateBadges(){
     const count=Object.values(state.wrong).reduce((n,x)=>n+(Array.isArray(x)?x.length:0),0);
